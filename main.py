@@ -83,10 +83,11 @@ while True:
                 recommendations = generate_recommendations(assessment)
                 display_recommendations(recommendations)
                 report = generate_report(
-                        scan_results,
-                        assessment,
-                        recommendations,
-                    )
+                    scan_results,
+                    assessment,
+                    recommendations,
+                    url,
+                )
                 display_report(report)
 
             #muliple chosie output
@@ -102,9 +103,10 @@ while True:
                 choice = input("\nGenerate Security Report? (Y/N): ").strip().lower()
                 if choice == "y":
                     report = generate_report(
-                        scan_results,
-                        assessment,
-                        recommendations,
+                    scan_results,
+                    assessment,
+                    recommendations,
+                    url,
                     )
                 display_report(report)
             input("\nPress Enter to continue...")

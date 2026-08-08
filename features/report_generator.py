@@ -2,11 +2,11 @@ from datetime import datetime
 import os
 from urllib.parse import urlparse
 
-def generate_report(scan_results: dict, assessment: dict, recommendations: dict) -> dict:
+def generate_report(scan_results, assessment, recommendations, url):
     reports_folder = "reports"
     os.makedirs(reports_folder, exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    hostname = urlparse(scan_results["availability"]["url"]).hostname
+    hostname = urlparse(url).hostname or url
     filename = f"report_{hostname}_{timestamp}.txt"
     filepath = os.path.join(
         reports_folder,
